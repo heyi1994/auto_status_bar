@@ -1,0 +1,22 @@
+name: auto_status_bar
+description: "Automatically adjust the status bar appearance (light/dark) based on the underlying screen content brightness."
+version: 1.0.0
+repository: https://github.com/heyi1994/auto_status_bar
+topics:
+  - status-bar
+  - system-ui
+  - theme
+  - brightness
+
+environment:
+  sdk: ^3.11.5
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
