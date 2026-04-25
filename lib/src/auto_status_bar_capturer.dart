@@ -30,13 +30,28 @@ class AutoStatusBarCapturer extends StatelessWidget {
   /// is built.
   final StatusBarTheme? theme;
 
+  /// An optional luminance threshold (0–255) for switching between dark and
+  /// light status bar icons.
+  ///
+  /// Defaults to `128`. Increase the value to bias towards light icons;
+  /// decrease to bias towards dark icons.
+  final double? threshold;
+
   /// Creates an [AutoStatusBarCapturer].
-  const AutoStatusBarCapturer({super.key, this.theme, required this.child});
+  const AutoStatusBarCapturer({
+    super.key,
+    this.theme,
+    this.threshold,
+    required this.child,
+  });
 
   @override
   Widget build(BuildContext context) {
     if (theme != null) {
       AutoStatusBar.instance.setTheme(theme!);
+    }
+    if (threshold != null) {
+      AutoStatusBar.instance.setThreshold(threshold!);
     }
     return RepaintBoundary(
       key: AutoStatusBar.instance.key,

@@ -1,3 +1,10 @@
+## 1.1.0
+
+- Added configurable luminance threshold (`threshold` property on `AutoStatusBar`).
+- New `AutoStatusBar.instance.setThreshold(double)` method to update the threshold at runtime.
+- `AutoStatusBarCapturer` now accepts an optional `threshold` parameter for one-time setup.
+- Default threshold remains `128` — fully backwards-compatible.
+
 ## 1.0.0
 
 - Initial stable release.

@@ -62,6 +62,23 @@ class AutoStatusBar {
 
   StatusBarTheme _theme = StatusBarTheme();
 
+  /// The luminance threshold (0–255) that separates bright from dark content.
+  ///
+  /// When the average luminance of the status bar region exceeds this value
+  /// the background is considered bright and dark icons are applied; otherwise
+  /// light icons are applied. Defaults to `128`.
+  double get threshold => _threshold;
+  double _threshold = 128;
+
+  /// Updates the luminance threshold used to decide between dark and light
+  /// status bar icons.
+  ///
+  /// [value] must be in the range 0–255 (inclusive). Values outside this range
+  /// are clamped automatically.
+  void setThreshold(double value) {
+    _threshold = value.clamp(0, 255);
+  }
+
   /// Captures the current screen content, analyzes the luminance of the
   /// status bar region, and applies the matching overlay style.
   ///
@@ -113,9 +130,10 @@ class AutoStatusBar {
       }
     }
 
-    // If average luminance > 128 the background is bright, so use dark icons.
+    // If average luminance exceeds the threshold the background is bright,
+    // so use dark icons.
     final avgLuminance = luminance / pixels;
-    if (avgLuminance > 128) {
+    if (avgLuminance > _threshold) {
       setDarkTheme();
     } else {
       setLightTheme();
